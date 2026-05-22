@@ -1,0 +1,63 @@
+=== WIRESHARK ANALYSIS REPORT ===
+
+[PART 1 — IP ADDRESS FILTER]
+Filter: ip.addr == 192.168.0.105
+1. IP address filtered: 192.168.0.105
+2. Role: Acts as both source and destination
+3. Protocols observed: DNS, TCP, TLS
+
+[PART 2 — TCP PORT FILTER]
+Filter: tcp.port == 443
+1. Port 443 is used for HTTPS
+2. Traffic is encrypted (TLS)
+3. Websites: Google, YouTube, GitHub
+
+[PART 3 — HTTP FILTER]
+Filter: http
+1. Traffic is readable
+2. HTTP is insecure because it is not encrypted
+3. Exposed information: URLs, requests, possible credentials
+
+[PART 4 — SOURCE & DESTINATION FILTER]
+Filter: ip.src == 192.168.0.105 && ip.dst == 146.75.21.91
+1. Source device initiated communication
+2. Protocol used: TCP / TLS
+3. Only outgoing packets are shown
+
+[PART 5 — MAC ADDRESS FILTER]
+Filter: eth.addr == 08:00:27:39:51:49
+1. MAC address is a physical device identifier
+2. It is different from an IP address
+3. Packets observed: ARP, TCP, DNS
+
+[PART 6 — CONVERSATION FILTER]
+Filter: (ip.addr == 192.168.0.105 && ip.addr == 146.75.21.91) && tcp.port == 443
+1. Port 443 is used for HTTPS
+2. Payload is encrypted
+3. Protocols observed: TLS, TCP
+
+[PART 7 — EXCLUDE FILTER]
+Filter: !arp
+1. ARP protocol was excluded
+2. To reduce noise
+3. Analysis became easier
+
+[PART 8 — TCP FLAGS FILTER]
+Filter: tcp.flags.syn == 1 && tcp.flags.ack == 0
+1. SYN is a connection request packet
+2. Used to initiate TCP connections
+3. Attackers can abuse SYN for scanning/flooding
+
+[PART 9 — DNS FILTER]
+Filter: dns.flags.response == 0
+1. DNS translates domain names to IP addresses
+2. It shows which websites users access
+3. Domains observed: google.com, youtube.com
+
+[PART 10 — PACKET LENGTH FILTER]
+Filter: frame.len > 1000
+1. Large packets carry more data
+2. Streaming and downloads generate large packets
+3. May indicate file transfers
+
+=== END OF REPORT ===
